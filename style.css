@@ -1,0 +1,30 @@
+/* Dial Back site: same system as the app (DESIGN.md). 60/30/10, 4 sizes, 8-pt grid. */
+:root { --bg:#FAF7F2; --card:#FFFFFF; --ink:#1C2430; --body:rgba(28,36,48,.8); --muted:rgba(28,36,48,.64);
+  --hair:rgba(28,36,48,.08); --accent:#0F9D94; --accent-soft:rgba(15,157,148,.08); --red:#E5484D; --red-soft:rgba(229,72,77,.1); }
+@media (prefers-color-scheme: dark) { :root { --bg:#121821; --card:#1B2330; --ink:#F2F4F7; --body:rgba(242,244,247,.8);
+  --muted:rgba(242,244,247,.64); --hair:rgba(242,244,247,.1); --accent:#2EC4B9; --accent-soft:rgba(46,196,185,.12);
+  --red:#FF6B6E; --red-soft:rgba(255,107,110,.14); } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--body); font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+main { max-width:720px; margin:0 auto; padding:48px 24px 96px; }
+nav { display:flex; align-items:center; gap:12px; margin-bottom:48px; }
+nav img { width:40px; height:40px; border-radius:10px; }
+nav a.brand { color:var(--ink); font-weight:700; text-decoration:none; }
+nav .links { margin-left:auto; display:flex; gap:16px; }
+nav .links a { color:var(--muted); font-size:13px; text-decoration:none; padding:12px 0; }
+h1 { color:var(--ink); font-size:40px; line-height:1.15; margin:0 0 16px; letter-spacing:-.5px; }
+h2 { color:var(--ink); font-size:22px; margin:48px 0 12px; }
+p, li { margin:0 0 16px; }
+small, .muted { font-size:13px; color:var(--muted); }
+a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--hair); border-radius:24px; padding:24px; margin:16px 0;
+  box-shadow:0 8px 24px rgba(138,111,74,.08); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:32px; }
+.grid .card { margin:0; }
+.grid strong { color:var(--ink); display:block; margin-bottom:8px; }
+.btn { display:inline-block; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; padding:16px 24px;
+  border-radius:16px; min-height:44px; }
+.help { background:var(--red-soft); border-color:transparent; }
+.help strong { color:var(--red); }
+footer { margin-top:64px; font-size:13px; color:var(--muted); }
+footer a { color:var(--muted); margin-right:16px; }
