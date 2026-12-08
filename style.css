@@ -1,6 +1,7 @@
-/* Dial Back site: same system as the app (DESIGN.md). 60/30/10, 4 sizes, 8-pt grid. */
+/* Dial Back site: same system as the app (DESIGN.md). 60/30/10, 4 sizes, 8-pt grid.
+   Light --red-soft is 8%, not 10%: Chromium paints 10% of #C42B31 under 4.5:1. */
 :root { --bg:#FAF7F2; --card:#FFFFFF; --ink:#1C2430; --body:rgba(28,36,48,.8); --muted:rgba(28,36,48,.64);
-  --hair:rgba(28,36,48,.08); --accent:#0A746D; --on-accent:#FFFFFF; --accent-soft:rgba(10,116,109,.08); --red:#C42B31; --red-soft:rgba(229,72,77,.1); }
+  --hair:rgba(28,36,48,.08); --accent:#0A746D; --on-accent:#FFFFFF; --accent-soft:rgba(10,116,109,.08); --red:#C42B31; --red-soft:rgba(196,43,49,.08); }
 @media (prefers-color-scheme: dark) { :root { --bg:#121821; --card:#1B2330; --ink:#F2F4F7; --body:rgba(242,244,247,.8);
   --muted:rgba(242,244,247,.64); --hair:rgba(242,244,247,.1); --accent:#2EC4B9; --on-accent:#1C2430; --accent-soft:rgba(46,196,185,.12);
   --red:#FF6B6E; --red-soft:rgba(255,107,110,.14); } }

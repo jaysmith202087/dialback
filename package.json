@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "a11y": "node scripts/a11y.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.65.2"
+  }
+}
