@@ -321,20 +321,23 @@ async function checkPaintedHelp(page, scheme, file) {
         const parts = match[1].replace(/\//g, ' ').split(/[\s,]+/).filter(Boolean).map(Number);
         return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
       }
-      function pick(el, kind) {
+      function pick(el) {
         const style = getComputedStyle(el);
         const px = Number.parseFloat(style.fontSize);
         const weight = Number.parseFloat(style.fontWeight);
         const pt = (px * 72) / 96;
         const large = (weight >= 700 && pt >= 14) || pt >= 18;
-        return { kind, color: parse(style.color), required: large ? 3 : 4.5 };
+        const kind = el.tagName === 'A' ? 'link' : el.tagName === 'STRONG' ? 'strong' : 'text';
+        const href = el.tagName === 'A' ? el.getAttribute('href') : '';
+        return {
+          kind: href ? `${kind} ${href}` : kind,
+          color: parse(style.color),
+          required: large ? 3 : 4.5,
+        };
       }
-      const rows = [pick(node, 'text')];
-      const strong = node.querySelector('strong');
-      if (strong) rows.push(pick(strong, 'strong'));
-      const link = node.querySelector('a');
-      if (link) rows.push(pick(link, 'link'));
-      return rows;
+      return [node, ...node.querySelectorAll('*')]
+        .filter((el) => [...el.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent.trim()))
+        .map(pick);
     });
     for (const row of layers) {
       if (!row.color) {
