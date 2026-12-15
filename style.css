@@ -1,31 +1,47 @@
 /* Dial Back site: same system as the app (DESIGN.md). 60/30/10, 4 sizes, 8-pt grid.
    Light --red-soft is 8%, not 10%: Chromium paints 10% of #C42B31 under 4.5:1. */
 :root { --bg:#FAF7F2; --card:#FFFFFF; --ink:#1C2430; --body:rgba(28,36,48,.8); --muted:rgba(28,36,48,.64);
-  --hair:rgba(28,36,48,.08); --accent:#0A746D; --on-accent:#FFFFFF; --accent-soft:rgba(10,116,109,.08); --red:#C42B31; --red-soft:rgba(196,43,49,.08); }
+  --hair:rgba(28,36,48,.08); --accent:#0A746D; --on-accent:#FFFFFF; --accent-soft:rgba(10,116,109,.08); --red:#C42B31; --red-soft:rgba(196,43,49,.08);
+  --shadow:0 8px 24px rgba(138,111,74,.08); }
 @media (prefers-color-scheme: dark) { :root { --bg:#121821; --card:#1B2330; --ink:#F2F4F7; --body:rgba(242,244,247,.8);
   --muted:rgba(242,244,247,.64); --hair:rgba(242,244,247,.1); --accent:#2EC4B9; --on-accent:#1C2430; --accent-soft:rgba(46,196,185,.12);
-  --red:#FF6B6E; --red-soft:rgba(255,107,110,.14); } }
+  --red:#FF6B6E; --red-soft:rgba(255,107,110,.14); --shadow:0 8px 24px rgba(0,0,0,.32); } }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--body); font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
-main { max-width:720px; margin:0 auto; padding:48px 24px 96px; }
-nav { display:flex; align-items:center; gap:12px; margin-bottom:48px; }
+header, main, footer { max-width:720px; margin:0 auto; padding:0 24px; }
+header { padding-top:48px; padding-bottom:48px; }
+main > :last-child { margin-bottom:0; }
+footer { margin-top:0; padding-top:64px; padding-bottom:96px; font-size:13px; color:var(--muted); }
+nav { display:flex; align-items:center; gap:12px; }
 nav img { width:40px; height:40px; border-radius:10px; }
 nav a.brand { color:var(--ink); font-weight:700; text-decoration:none; }
 nav .links { margin-left:auto; display:flex; gap:16px; }
 nav .links a { color:var(--muted); font-size:13px; text-decoration:none; padding:12px 0; }
-h1 { color:var(--ink); font-size:40px; line-height:1.15; margin:0 0 16px; letter-spacing:-.5px; }
+h1 { color:var(--ink); font-size:clamp(28px, 7vw, 40px); line-height:1.15; margin:0 0 16px; letter-spacing:-.5px; }
 h2 { color:var(--ink); font-size:22px; margin:48px 0 12px; }
+h3 { color:inherit; font-size:17px; line-height:1.55; font-weight:700; margin:0; }
 p, li { margin:0 0 16px; }
 small, .muted { font-size:13px; color:var(--muted); }
 a { color:var(--accent); }
 .card { background:var(--card); border:1px solid var(--hair); border-radius:24px; padding:24px; margin:16px 0;
-  box-shadow:0 8px 24px rgba(138,111,74,.08); }
+  box-shadow:var(--shadow); }
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:32px; }
 .grid .card { margin:0; }
-.grid strong { color:var(--ink); display:block; margin-bottom:8px; }
-.btn { display:inline-block; background:var(--accent); color:var(--on-accent); font-weight:700; text-decoration:none; padding:16px 24px;
-  border-radius:16px; min-height:44px; }
+.grid h2 { font-size:17px; line-height:1.55; margin:0 0 8px; }
+.grid .card p { margin:0; }
+.badge { display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; line-height:1.4; padding:8px 12px; border-radius:999px; }
 .help { background:var(--red-soft); border-color:transparent; }
 .help strong { color:var(--red); }
-footer { margin-top:64px; font-size:13px; color:var(--muted); }
-footer a { color:var(--muted); margin-right:16px; }
+footer a { color:var(--muted); margin-right:16px; display:inline-block; padding:12px 0; }
+@media print {
+  body { background:#fff; color:#1C2430; }
+  header, nav { display:none; }
+  .card { background:#fff; color:#1C2430; box-shadow:none; }
+  .help { background:#f6e7e3; }
+  .help strong { color:#C42B31; }
+  .badge { background:#e7ede7; color:#0A746D; }
+  h1, h2, h3 { color:#1C2430; }
+  a { color:#0A746D; }
+  small, .muted { color:rgba(28,36,48,.64); }
+  footer, footer a { color:#1C2430; }
+}
