@@ -42,5 +42,6 @@ footer a { color:var(--muted); margin-right:16px; display:inline-block; padding:
   .badge { background:#e7ede7; color:#0A746D; }
   h1, h2, h3 { color:#1C2430; }
   a { color:#0A746D; }
+  small, .muted { color:rgba(28,36,48,.64); }
   footer, footer a { color:#1C2430; }
 }

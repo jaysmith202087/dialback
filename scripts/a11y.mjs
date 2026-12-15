@@ -368,8 +368,8 @@ function decodePng(buf) {
       else if (filter === 2) decoded = (value + up) & 255;
       else if (filter === 3) decoded = (value + Math.floor((left + up) / 2)) & 255;
       else if (filter === 4) {
-        const pa = Math.abs(left - upLeft);
-        const pb = Math.abs(up - upLeft);
+        const pa = Math.abs(up - upLeft);
+        const pb = Math.abs(left - upLeft);
         const pc = Math.abs(left + up - 2 * upLeft);
         const pred = pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
         decoded = (value + pred) & 255;
